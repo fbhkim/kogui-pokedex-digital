@@ -1,0 +1,62 @@
+<div class="pokemon-list-container">
+  <!-- Filtros -->
+  <mat-card class="filters-card">
+    <mat-card-content>
+      <div fxLayout="row" fxLayout.xs="column" fxLayoutGap="16px" fxLayoutAlign="start center">
+        <mat-form-field fxFlex="40">
+          <mat-label>Buscar Pokémon</mat-label>
+          <input matInput [formControl]="searchControl" placeholder="Digite o nome do Pokémon">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field fxFlex="30">
+          <mat-label>Geração</mat-label>
+          <mat-select [formControl]="generationControl">
+            <mat-option value="">Todas as gerações</mat-option>
+            <mat-option *ngFor="let gen of generations" [value]="gen.value">
+              {{ gen.name }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="accent" (click)="clearFilters()" fxFlex="20">
+          <mat-icon>clear</mat-icon>
+          Limpar Filtros
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading-container" fxLayout="column" fxLayoutAlign="center center">
+    <mat-spinner></mat-spinner>
+    <p>Carregando Pokémon...</p>
+  </div>
+
+  <!-- Lista de Pokémon -->
+  <div *ngIf="!loading" class="pokemon-grid">
+    <div fxLayout="row wrap" fxLayoutGap="16px grid">
+      <div fxFlex="100" fxFlex.gt-xs="50" fxFlex.gt-sm="33" fxFlex.gt-md="25" 
+           *ngFor="let pokemon of pokemonList">
+        <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paginação -->
+  <mat-paginator 
+    *ngIf="!loading && totalCount > 0"
+    [length]="totalCount"
+    [pageSize]="pageSize"
+    [pageSizeOptions]="[10, 20, 50, 100]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+
+  <!-- Mensagem quando não há resultados -->
+  <div *ngIf="!loading && pokemonList.length === 0" class="no-results" fxLayout="column" fxLayoutAlign="center center">
+    <mat-icon class="large-icon">search_off</mat-icon>
+    <h3>Nenhum Pokémon encontrado</h3>
+    <p>Tente ajustar os filtros de busca</p>
+  </div>
+</div>

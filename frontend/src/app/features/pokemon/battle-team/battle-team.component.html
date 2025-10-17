@@ -1,0 +1,61 @@
+<div class="battle-team-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>groups</mat-icon>
+        Equipe de Batalha
+      </mat-card-title>
+      <mat-card-subtitle>
+        Sua equipe para batalhas ({{ battleTeam.length }}/{{ maxTeamSize }})
+      </mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <div *ngIf="loading" class="loading-container">
+    <p>Carregando equipe de batalha...</p>
+  </div>
+
+  <div *ngIf="!loading" class="team-grid">
+    <!-- Pokémon na equipe -->
+    <div class="team-slot filled" *ngFor="let pokemon of battleTeam">
+      <mat-card class="pokemon-card">
+        <img
+          [src]="pokemon.imagem_url"
+          [alt]="'Imagem do Pokémon ' + (pokemon.nome | titlecase)"
+          [title]="'Imagem do Pokémon ' + (pokemon.nome | titlecase)"
+          class="pokemon-image"
+          (error)="$event.target.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE1IiBmaWxsPSIjQ0NDIi8+CjxwYXRoIGQ9Ik0zNSA2NUg2NUw2MCA3NUg0MEwzNSA2NVoiIGZpbGw9IiNDQ0MiLz4KPHN2Zz4K'"
+        />
+        <mat-card-content>
+          <h3>{{ pokemon.nome | titlecase }}</h3>
+          <p>{{ pokemon.tipo_pokemon.descricao | titlecase }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button
+            mat-icon-button
+            color="warn"
+            (click)="removeFromBattleTeam(pokemon.codigo)"
+            matTooltip="Remover da equipe"
+          >
+            <mat-icon>remove_circle</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <div class="team-slot empty" *ngFor="let slot of getEmptySlots()">
+      <mat-card class="empty-card">
+        <mat-card-content>
+          <mat-icon class="empty-icon">add_circle_outline</mat-icon>
+          <p>Slot vazio</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && battleTeam.length === 0" class="no-team">
+    <mat-icon class="large-icon">groups</mat-icon>
+    <h3>Equipe vazia</h3>
+    <p>Adicione Pokémon dos seus favoritos para formar sua equipe de batalha!</p>
+  </div>
+</div>

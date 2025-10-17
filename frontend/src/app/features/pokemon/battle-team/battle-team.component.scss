@@ -1,0 +1,84 @@
+.battle-team-container {
+  padding: 20px;
+}
+
+.header-card {
+  margin-bottom: 20px;
+}
+
+.loading-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+}
+
+.team-slot {
+  &.filled .pokemon-card {
+    border: 2px solid #4caf50;
+  }
+  
+  &.empty .empty-card {
+    border: 2px dashed #ccc;
+    background-color: #f9f9f9;
+    
+    .empty-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+    
+    p {
+      color: #999;
+      margin: 0;
+    }
+  }
+}
+
+.pokemon-card {
+  text-align: center;
+  min-height: 250px;
+  
+  .pokemon-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+}
+
+.empty-card {
+  text-align: center;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-team {
+  text-align: center;
+  padding: 60px 20px;
+  
+  .large-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    color: #666;
+    margin-bottom: 10px;
+  }
+  
+  p {
+    color: #999;
+  }
+}

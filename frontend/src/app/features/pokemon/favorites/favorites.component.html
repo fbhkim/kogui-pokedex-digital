@@ -1,0 +1,49 @@
+<div class="favorites-container">
+  <mat-card class="header-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>favorite</mat-icon>
+        Meus Favoritos
+      </mat-card-title>
+      <mat-card-subtitle>
+        Pokémon que você marcou como favoritos
+      </mat-card-subtitle>
+    </mat-card-header>
+  </mat-card>
+
+  <div *ngIf="loading" class="loading-container">
+    <p>Carregando favoritos...</p>
+  </div>
+
+  <div *ngIf="!loading && favorites.length === 0" class="no-favorites">
+    <mat-icon class="large-icon">favorite_border</mat-icon>
+    <h3>Nenhum favorito ainda</h3>
+    <p>Adicione Pokémon aos seus favoritos para vê-los aqui!</p>
+  </div>
+
+  <div *ngIf="!loading && favorites.length > 0" class="favorites-grid">
+    <div class="pokemon-item" *ngFor="let pokemon of favorites">
+      <mat-card class="pokemon-card">
+        <img [src]="pokemon.imagem_url" 
+             [alt]="'Imagem do Pokémon ' + (pokemon.nome | titlecase)" 
+             [title]="'Imagem do Pokémon ' + (pokemon.nome | titlecase)"
+             class="pokemon-image"
+             (error)="$event.target.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjRjVGNUY1Ii8+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE1IiBmaWxsPSIjQ0NDIi8+CjxwYXRoIGQ9Ik0zNSA2NUg2NUw2MCA3NUg0MEwzNSA2NVoiIGZpbGw9IiNDQ0MiLz4KPHN2Zz4K'">
+        <mat-card-content>
+          <h3>{{ pokemon.nome | titlecase }}</h3>
+          <p>Tipo: {{ pokemon.tipo_pokemon.descricao | titlecase }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-icon-button color="warn" (click)="removeFavorite(+pokemon.codigo)">
+            <mat-icon>favorite</mat-icon>
+          </button>
+          <button mat-icon-button color="accent" 
+                  [disabled]="pokemon.grupo_batalha"
+                  (click)="addToBattleTeam(+pokemon.codigo)">
+            <mat-icon>group_add</mat-icon>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+</div>

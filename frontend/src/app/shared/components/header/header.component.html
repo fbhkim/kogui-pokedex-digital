@@ -1,0 +1,41 @@
+<mat-toolbar color="primary">
+  <span class="logo">
+    <mat-icon>catching_pokemon</mat-icon>
+    Pokédex Digital
+  </span>
+  
+  <span class="spacer"></span>
+  
+  <div class="nav-buttons" *ngIf="currentUser">
+    <button mat-button (click)="navigateTo('/pokemon')">
+      <mat-icon>list</mat-icon>
+      Pokémon
+    </button>
+    
+    <button mat-button (click)="navigateTo('/favorites')">
+      <mat-icon>favorite</mat-icon>
+      Favoritos
+    </button>
+    
+    <button mat-button (click)="navigateTo('/battle-team')">
+      <mat-icon>groups</mat-icon>
+      Equipe
+    </button>
+    
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    
+    <mat-menu #userMenu="matMenu">
+      <div class="user-info">
+        <p><strong>{{ currentUser.nome }}</strong></p>
+        <p>{{ currentUser.email }}</p>
+      </div>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Sair
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
